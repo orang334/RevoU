@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">💸</span>
+        <h1 class="brand-title">Expense &amp; Budget Visualizer</h1>
+      </div>
+      <button id="themeToggle" class="btn-icon" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="container">
+
+    <!-- Total Balance -->
+    <section class="card balance-card" aria-label="Total Balance">
+      <p class="balance-label">TOTAL BALANCE</p>
+      <p id="totalBalance" class="balance-amount">$0.00</p>
+    </section>
+
+    <!-- Form Transaksi-->
+    <section class="card form-card" aria-label="Transaksi">
+      <h2 class="section-title">MasukanTransaksi</h2>
+
+      <div id="formError" class="form-error hidden" role="alert"></div>
+
+      <div class="form-group">
+        <label for="itemName">Item Name</label>
+        <input type="text" id="itemName" placeholder="e.g. Coffee, Bus ticket…" autocomplete="off" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="amount">Amount ($)</label>
+          <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category"></select>
+        </div>
+      </div>
+
+      <!-- Add Custom Category -->
+      <details class="custom-cat-details">
+        <summary>+ Add custom category</summary>
+        <div class="custom-cat-row">
+          <input type="text" id="newCategoryName" placeholder="Category name" />
+          <input type="color" id="newCategoryColor" value="#6366f1" title="Pick a color" />
+          <button id="addCategoryBtn" class="btn btn-secondary">Add</button>
+        </div>
+        <div id="catError" class="form-error hidden" role="alert"></div>
+      </details>
+
+      <button id="addTransactionBtn" class="btn btn-primary">MasukanTransaksi</button>
+    </section>
+
+    <!-- Bottom Grid: Transactions + Chart -->
+    <div class="bottom-grid">
+
+      <!-- Transaction List -->
+      <section class="card list-card" aria-label="Transaction list">
+        <div class="list-header">
+          <h2 class="section-title">Transactions</h2>
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sr-only">Sort by</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="newest">Newest First</option>
+              <option value="amount-asc">Amount ↑</option>
+              <option value="amount-desc">Amount ↓</option>
+              <option value="category-az">Category A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <ul id="transactionList" class="transaction-list" aria-live="polite">
+          <!-- populated by JS -->
+        </ul>
+
+        <p id="emptyState" class="empty-state">No transactions yet. Add one above!</p>
+      </section>
+
+      <!-- Chart -->
+      <section class="card chart-card" aria-label="Spending by category">
+        <h2 class="section-title">Spending by Category</h2>
+        <div class="chart-wrap">
+          <canvas id="spendingChart" aria-label="Pie chart of spending by category" role="img"></canvas>
+        </div>
+        <p id="chartEmpty" class="empty-state">Masukan Transaksi Untuk Melihat Grafik.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
